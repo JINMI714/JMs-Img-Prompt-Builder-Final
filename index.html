@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>JMs Img Prompt Builder - Ultimate 100</title>
+    <style>
+        /* 기본 스타일 */
+        body { 
+            background-color: #1e1e24; 
+            color: #ffffff; 
+            font-family: 'Pretendard', sans-serif; 
+            padding: 30px 20px; 
+            max-width: 900px; 
+            margin: auto; 
+            line-height: 1.6;
+        }
+
+        .main-title {
+            display: inline-block;
+            background-color: #7c5cff;
+            color: #ffffff;
+            font-size: 22px;
+            font-weight: 800;
+            padding: 12px 28px;
+            border-radius: 8px;
+            margin-top: 0;
+            margin-bottom: 24px;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 12px rgba(124, 92, 255, 0.3);
+        }
+
+        .section { 
+            background-color: #2b2b36; 
+            border-radius: 12px; 
+            padding: 24px; 
+            margin-bottom: 24px; 
+            box-shadow: 0 8px 16px rgba(0,0,0,0.4); 
+        }
+        h2 { 
+            font-size: 15px; 
+            margin-top: 0; 
+            color: #8a8a9a; 
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid #3d3d4d; 
+            padding-bottom: 12px; 
+            margin-bottom: 20px;
+        }
+
+        details { 
+            background-color: #353545; 
+            border-radius: 8px; 
+            margin-bottom: 12px; 
+            border: 1px solid #444455;
+            transition: all 0.3s ease;
+        }
+        summary { 
+            padding: 16px; 
+            font-weight: 600; 
+            cursor: pointer; 
+            list-style: none; 
+            outline: none; 
+            color: #cfcfdf;
+            display: flex;
+            align-items: center;
+        }
+        summary::-webkit-details-marker { display: none; }
+        
+        details[open] {
+            border-color: #17a2b8;
+            background-color: #3a3a4a;
+        }
+        details[open] summary { 
+            border-bottom: 1px solid #444455; 
+            color: #17a2b8; 
+        }
+        
+        .icon {
+            font-size: 18px;
+            margin-right: 12px;
+            color: #17a2b8;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+        }
+
+        .details-content { 
+            padding: 16px; 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 12px; 
+        }
+
+        .card { 
+            background-color: #2b2b36; 
+            padding: 14px; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            border: 1px solid #444455; 
+            transition: 0.2s; 
+        }
+        .card:hover { border-color: #17a2b8; background-color: #323242; }
+        .card.active { 
+            border-color: #17a2b8; 
+            background-color: #24343a; 
+            box-shadow: inset 0 0 10px rgba(23, 162, 184, 0.2);
+        }
+        .card h3 { margin: 0; font-size: 13px; font-weight: 500; }
+
+        /* 옵션 창을 4칸으로 확장 (나레이터 시점 추가) */
+        .options-grid { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 16px; }
+        .option-group label { display: block; font-size: 11px; color: #8a8a9a; margin-bottom: 8px; font-weight: bold; }
+        select, textarea { 
+            width: 100%; padding: 12px; background-color: #1e1e24; color: #eee; 
+            border: 1px solid #444455; border-radius: 6px; font-size: 14px; box-sizing: border-box;
+        }
+        select:focus, textarea:focus { border-color: #17a2b8; outline: none; }
+        
+        #scriptArea { height: 120px; margin-top: 10px; }
+        #outputArea { height: 350px; background-color: #16161b; color: #17a2b8; font-family: 'Fira Code', monospace; font-size: 13px; cursor: not-allowed; line-height: 1.5; }
+
+        .btn-group { float: right; margin-bottom: 12px; display: flex; gap: 8px; }
+        .btn { 
+            border: none; padding: 10px 18px; border-radius: 6px; 
+            cursor: pointer; font-weight: bold; font-size: 13px; transition: 0.3s; 
+        }
+        .btn-reset { background-color: #3d3d4d; color: #aaa; }
+        .btn-reset:hover { background-color: #4d4d5d; color: #fff; }
+        .btn-copy { background-color: #17a2b8; color: white; }
+        .btn-copy:hover { background-color: #138496; transform: translateY(-1px); }
+        .btn-download { background-color: #7c5cff; color: white; }
+        .btn-download:hover { background-color: #6a4de0; }
+        .clearfix::after { content: ""; display: block; clear: both; }
+
+        #toast {
+            visibility: hidden; min-width: 200px; background-color: #17a2b8; color: #fff;
+            text-align: center; border-radius: 30px; padding: 12px; position: fixed;
+            z-index: 1000; left: 50%; bottom: 40px; transform: translateX(-50%);
+            font-size: 14px; font-weight: bold; box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            opacity: 0; transition: 0.4s ease;
+        }
+        #toast.show { visibility: visible; opacity: 1; bottom: 60px; }
+    </style>
+</head>
+<body>
+
+    <h1 class="main-title">JMs Img Prompt Builder</h1>
+
+    <div class="section">
+        <h2>1. 스타일 선택</h2>
+        <details open>
+            <summary><span class="icon">✦</span> 웹툰 & 2D 일러스트</summary>
+            <div class="details-content">
+                <div class="card" data-style="webtoon"><h3>웹툰 (정통 펜터치)</h3></div>
+                <div class="card" data-style="webnovel"><h3>웹소설 시그니처</h3></div>
+                <div class="card" data-style="storybook"><h3>동화 일러스트</h3></div>
+                <div class="card" data-style="ghibli"><h3>지브리풍</h3></div>
+                <div class="card" data-style="retroHealing"><h3>노스탤지어 레트로 셀</h3></div>
+                <div class="card" data-style="retroCel"><h3>레트로 셀 애니메이션</h3></div>
+            </div>
+        </details>
+        <details>
+            <summary><span class="icon">⬖</span> 실사 및 시네마틱</summary>
+            <div class="details-content">
+                <div class="card" data-style="cinematic"><h3>시네마틱 실사</h3></div>
+                <div class="card" data-style="kdrama"><h3>K-드라마 실사</h3></div>
+                <div class="card" data-style="noir"><h3>느와르 (어둡고 거친 영화)</h3></div>
+            </div>
+        </details>
+        <details>
+            <summary><span class="icon">❈</span> 동양풍 & 사극</summary>
+            <div class="details-content">
+                <div class="card" data-style="minhwa"><h3>민화 웹툰</h3></div>
+                <div class="card" data-style="historical"><h3>감성 사극 일러스트</h3></div>
+                <div class="card" data-style="orientalMyth"><h3>동양 설화 일러스트</h3></div>
+            </div>
+        </details>
+        <details>
+            <summary><span class="icon">⬢</span> 3D & 크래프트</summary>
+            <div class="details-content">
+                <div class="card" data-style="3dAni"><h3>3D 애니메이션</h3></div>
+                <div class="card" data-style="felt"><h3>동화 양모인형</h3></div>
+                <div class="card" data-style="clay"><h3>클레이 애니메이션</h3></div>
+                <div class="card" data-style="diorama"><h3>디오라마</h3></div>
+            </div>
+        </details>
+        <details>
+            <summary><span class="icon">✺</span> 특수 장르 & 서브컬처</summary>
+            <div class="details-content">
+                <div class="card" data-style="noirComic"><h3>하드보일드 느와르 코믹스</h3></div>
+                <div class="card" data-style="surreal"><h3>초현실적 심리 스릴러</h3></div>
+                <div class="card" data-style="glitch"><h3>글리치 & 데드 픽셀</h3></div>
+            </div>
+        </details>
+    </div>
+
+    <div class="section">
+        <h2>2. 옵션 및 대본 입력</h2>
+        <div class="options-grid">
+            <div class="option-group">
+                <label>이미지 분할</label>
+                <select id="optSentence">
+                    <option value="auto">자동 분할</option>
+                    <option value="1">1문장당 1컷</option>
+                    <option value="2">2문장당 1컷</option>
+                    <option value="3">3문장당 1컷</option>
+                    <option value="5">5문장당 1컷</option>
+                    <option value="10">10문장당 1컷</option>
+                </select>
+            </div>
+            <!-- 새로운 단일 나레이터 통제 옵션 -->
+            <div class="option-group">
+                <label>나레이터 시점</label>
+                <select id="optPOV">
+                    <option value="3rd">3인칭 관찰자</option>
+                    <option value="1st">1인칭 시점 (POV)</option>
+                    <option value="docu">다큐/해설 (화자 제외)</option>
+                </select>
+            </div>
+            <div class="option-group">
+                <label>캐릭터</label>
+                <select id="optCharacter">
+                    <option value="yes">등장</option>
+                    <option value="no">미등장</option>
+                </select>
+            </div>
+            <div class="option-group">
+                <label>민족</label>
+                <select id="optEthnicity">
+                    <option value="auto">자동</option>
+                    <option value="korean">한국인</option>
+                    <option value="black">흑인</option>
+                    <option value="white">백인</option>
+                </select>
+            </div>
+        </div>
+        <textarea id="scriptArea" placeholder="변환할 대본을 입력하세요..."></textarea>
+    </div>
+
+    <div class="section clearfix">
+        <h2>3. 결과 프롬프트</h2>
+        <div class="btn-group">
+            <button class="btn btn-reset" id="btnReset">초기화</button>
+            <button class="btn btn-copy" id="btnCopy">통째로 복사</button>
+            <button class="btn btn-download" id="btnDownload">TXT 저장</button>
+        </div>
+        <textarea id="outputArea" readonly placeholder="스타일을 선택하면 결과가 나타납니다."></textarea>
+    </div>
+
+    <div id="toast">메시지</div>
+
+    <script>
+        let currentStyleKey = ""; 
+
+        const styleData = {
+            "cinematic": "Style/Lighting: cinematic live-action still, blockbuster movie frame, highly detailed, photorealistic, 8k, ray tracing, sharp focus, 85mm lens, f/1.8, shallow depth of field, shot on ARRI Alexa, film grain / dramatic cinematic lighting, high contrast, volumetric atmosphere, rim lighting\nNegative: 2D, illustration, cartoon, anime, drawing, painting, flat color, cel shaded, 3D render, CGI, text, watermark",
+            "kdrama": "Style/Lighting: k-drama screenshot, high-end commercial aesthetic, beautiful actors, soft skin texture, photorealistic, 8k, 85mm lens, shallow depth of field / soft key light, studio beauty lighting, flattering warm glow\nNegative: 2D, illustration, cartoon, harsh shadows, dark, 3D render, drawing, text, watermark",
+            "noir": "Style/Lighting: neo-noir film still, gritty realistic, moody, photorealistic, 4k, cinematic framing, 50mm lens, f/1.4 / chiaroscuro lighting, harsh shadows, neon reflections on wet streets, high contrast\nNegative: 2D, cartoon, bright, cheerful, flat lighting, illustration, 3D render, text, watermark",
+            "minhwa": "Style/Lighting: traditional Korean folk art style, Minhwa fusion webtoon, vivid Obangsaek colors, flat perspective, bold brushwork, hanji paper texture, thick ink outlines, detailed line art / flat lighting, vibrant color balance\nNegative: 3D render, photorealistic, cinematic lighting, western comic, modern setting, dark, text, watermark",
+            "historical": "Style/Lighting: romantic historical K-drama illustration, elegant traditional clothing, detailed textile patterns, flowing fabrics, delicate watercolor paper texture, high quality 2D art / soft moonlight, dappled sunlight, ethereal glow, pastel color grading\nNegative: 3D, photorealistic, modern clothes, sci-fi, cyberpunk, harsh shadows, text, watermark",
+            "orientalMyth": "Style/Lighting: oriental fantasy myth illustration, sumi-e ink wash elements, thick ink outlines, rough brush strokes, ancient lore, dynamic brushwork / mystical glowing light, heavy fog, atmospheric depth, cinematic chiaroscuro\nNegative: anime, photorealistic, 3D render, western fantasy, modern, bright and cute, text, watermark",
+            "webtoon": "Style/Lighting: Korean webtoon style, manhwa, crisp line art, thick ink outlines, halftone patterns, vibrant colors, screentones, dynamic composition, cel shaded / flat lighting with clear cast shadows, dramatic highlights\nNegative: 3D, photorealistic, oil painting, watercolor, realism, thick brush strokes, text, watermark",
+            "webnovel": "Style/Lighting: Korean web novel cover art, incredibly beautiful characters, ornate details, sparkling effects, sharp clean lines, highly polished digital illustration / dramatic backlighting, glowing rim light, sparkling magical glow\nNegative: 3D, photorealistic, simple, minimalist, rough sketch, ugly, deformed, text, watermark",
+            "storybook": "Style/Lighting: children's book illustration, whimsical, watercolor paper texture, rough brush strokes, gentle and innocent, detailed background / warm sunlight, soft pastel lighting, cozy and inviting\nNegative: dark, scary, realistic, 3D render, harsh lighting, cyberpunk, text, watermark",
+            "ghibli": "Style/Lighting: Studio Ghibli style, traditional anime, lush environments, soft watercolor backgrounds, hand-drawn lines, cel-shaded characters / magical hour lighting, dappled sunlight, soft cinematic glow, pastel colors\nNegative: 3D, CGI, photorealistic, realistic rendering, harsh shadows, plastic, dark, text, watermark",
+            "retroHealing": "Style/Lighting: 90s vintage Japanese anime aesthetic, hand-painted cel-shaded texture, Ghibli-inspired lyrical scenery, film grain, soft pastel palette, ethereal light diffusion, golden hour sunlight filtering through windows, cozy and nostalgic atmosphere, Lo-fi aesthetic\nNegative: Photorealistic, 3D render, modern digital art, sharp lines, hyper-realism, neon colors, cold metallic textures, over-detailed, dark or dystopian mood",
+            "3dAni": "Style/Lighting: 3D animated movie style, Pixar Disney aesthetic, high-end CGI, subsurface scattering, Unreal Engine 5 render, path tracing, rich textures / advanced global illumination, cinematic 3D lighting, vibrant and clear\nNegative: 2D, 2.5D, flat, line art, illustration, photorealistic human skin, text, watermark",
+            "felt": "Style/Lighting: needle felted doll style, fuzzy wool texture, handmade craft aesthetic, miniature scale, Octane Render, macro lens, cute and cozy / warm indoor lighting, tilt-shift focus on the doll, soft shadows\nNegative: 2D, illustration, photorealistic human, plastic, clay, metal, dark, text, watermark",
+            "clay": "Style/Lighting: 3D claymation style, plasticine texture, stop-motion animation look, tactile materials, fingerprints on clay, macro photography scale, Octane Render, V-Ray / studio soft box lighting, ambient occlusion, subtle bounce light, realistic shadows\nNegative: 2D, flat, illustration, realistic human, drawing, anime, watercolor, text, watermark",
+            "diorama": "Style/Lighting: miniature diorama model, highly detailed crafted world, tilt-shift lens, isometric perspective, Octane Render, physical materials (wood, resin, plastic) / dramatic spotlight, crisp shadows, studio lighting, highlighting textures\nNegative: 2D, illustration, life-size, photorealistic humans, anime, sketch, text, watermark",
+            "retroCel": "Style/Lighting: 80s 90s vintage Japanese anime aesthetic, retro cel animation, rough analog texture, hand-painted cel shading, vivid vintage colors, VHS filter, dynamic perspective, dramatic character expressions / hard dramatic shadows, strong backlighting, cinematic anime lighting\nNegative: 3D render, CGI, photorealistic, modern digital art, smooth gradients, soft pastel, realistic rendering, 2.5D, flat vector, text, watermark",
+            "noirComic": "Style/Lighting: Gritty noir graphic novel style, extreme chiaroscuro, pure black and white line art, heavy ink shadows, stark contrast, dramatic comic book composition, selective point colors only (blood red and cold blue) / harsh directional lighting, strong rim light, deep pitch-black shadows\nNegative: full color, pastel, bright, 3D render, photorealistic, soft lighting, watercolor, anime, cute, colorful, realistic skin, text, watermark",
+            "surreal": "Style/Lighting: Surreal psychological horror anime, Satoshi Kon style, distorted perspective, fish-eye lens effect, shifting reality, dizzying composition, bizarre proportions, macabre / hallucinatory lighting, eerie neon glow, unsettling color palette, cinematic chiaroscuro\nNegative: photorealistic, realistic human, ordinary, mundane, cute, bright, cheerful, flat lighting, 3D render, CGI, western comic, text, watermark",
+            "glitch": "Style/Lighting: Cyberpunk glitch art, dead pixel effect, shattered monitor screen, digital data noise, chromatic aberration, scanlines, cold digital UI elements, geometric data arrays, futuristic tech aesthetic / cold harsh lighting, glowing neon data streams, LED screen glow, stark contrast\nNegative: natural lighting, organic, nature, traditional art, watercolor, oil painting, soft shadows, warm sunlight, vintage, rustic, human skin, text, watermark"
+        };
+
+        const ethnicityData = {
+            "korean": "All people: Korean ethnicity. East Asian facial structure, warm light-to-medium skin, dark brown/black hair.",
+            "black": "All people: Black/African ethnicity. Dark brown to deep brown skin tone, natural hair textures, broad nose.",
+            "white": "All people: White/Caucasian ethnicity. Fair-to-tan skin, higher nose bridge, diverse hair colors."
+        };
+
+        function showToast(msg) {
+            const t = document.getElementById("toast");
+            t.innerText = msg; t.classList.add("show");
+            setTimeout(() => t.classList.remove("show"), 2500);
+        }
+
+        document.querySelectorAll('.card').forEach(card => {
+            card.addEventListener('click', function() {
+                currentStyleKey = this.getAttribute('data-style');
+                document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+                this.classList.add('active');
+                generatePrompt();
+            });
+        });
+
+        // 이벤트 리스너 업데이트 (POV 포함)
+        document.getElementById('optSentence').addEventListener('change', generatePrompt);
+        document.getElementById('optPOV').addEventListener('change', generatePrompt);
+        document.getElementById('optCharacter').addEventListener('change', generatePrompt);
+        document.getElementById('optEthnicity').addEventListener('change', generatePrompt);
+        document.getElementById('scriptArea').addEventListener('input', generatePrompt); 
+
+        function generatePrompt() {
+            if (!currentStyleKey) return; 
+
+            const rawStyleText = styleData[currentStyleKey] || "";
+            const sentenceNum = document.getElementById("optSentence").value;
+            const povOption = document.getElementById("optPOV").value;
+            const charOption = document.getElementById("optCharacter").value;
+            const ethOption = document.getElementById("optEthnicity").value;
+            const scriptText = document.getElementById("scriptArea").value;
+
+            // 1. 스타일 분리
+            let stylePart = rawStyleText;
+            let negativePart = "";
+            if (rawStyleText.includes("\nNegative: ")) {
+                const parts = rawStyleText.split("\nNegative: ");
+                stylePart = parts[0].replace("Style/Lighting: ", "").trim();
+                negativePart = parts[1].trim();
+            }
+
+            // 2. 분할 규칙
+            let splitRule = `1. 대본을 ${sentenceNum}문장씩 묶어서, 각 묶음마다 이미지 프롬프트 1개를 생성하세요.`;
+            if (sentenceNum === 'auto') {
+                splitRule = `1. 대본 분할 원칙: 시각적 연출이 바뀌는 지점을 포착하여 '장면(Scene)' 단위로 나누세요.`;
+            }
+
+            // 3. [100점 로직] 나레이터 시점(POV) 제어 추가
+            let povRule = '';
+            let povGuide = '- 구도: wide shot(전신+배경) 또는 medium-wide(전신 위주). 얼굴 클로즈업 금지.';
+
+            if (povOption === '1st') {
+                povRule = '9. 시점 통제: 카메라는 주인공(나레이터)의 눈입니다. 1인칭 시점(First-person POV)으로 프롬프트를 작성하세요.';
+                povGuide = '- 구도: 1인칭 시점(First-person POV). 나레이터의 시선에서 바라보는 장면 (예: 무언가를 가리키는 손, 눈앞에 펼쳐진 광경 등).';
+            } else if (povOption === 'docu') {
+                povRule = '9. 시점 통제: 해설/다큐멘터리 방식. 화자(나레이터)는 화면에 그리지 마세요. 오직 설명하는 대상과 사건만 묘사하세요.';
+                povGuide = '- 구도: 객관적 관찰. 말하는 사람(나레이터)을 그리지 말고, 텍스트가 설명하는 사물이나 역사적/상황적 배경을 묘사.';
+            }
+
+            // 4. 캐릭터 유무 규칙 연동
+            let charRule = '3. 캐릭터: 모든 장면에 캐릭터 등장 필수. (직접 외모 묘사 X).';
+            let actionGuide = '- 행동/표정: 구체적으로 묘사 (예: 주먹을 꽉 쥐고 창밖을 노려보는 뒷모습)';
+            
+            if (charOption === 'no') {
+                charRule = '3. 캐릭터 없음: 환경/개념/사물 중심으로 묘사. 사람 등장 절대 금지.';
+                actionGuide = '- 핵심 사물/환경: 인물 묘사 절대 금지. 장면에 가장 중요한 사물의 상태나 분위기를 집중 묘사.'; 
+            }
+
+            // 5. 민족 규칙
+            let ethRule = '';
+            if (ethOption !== 'auto' && ethnicityData[ethOption]) {
+                ethRule = `\n─── [인물 민족] ───\n${ethnicityData[ethOption]}\n`;
+            }
+
+            // 6. 최종 조합
+            const finalTemplate = `당신은 이미지 생성용 프롬프트 전문가입니다.
+아래 대본을 읽고, 프롬프트를 시간순으로 작성하세요.
+
+─── [스타일 가이드] ───
+[Style/Lighting]
+${stylePart}
+
+[Negative Prompt]
+${negativePart}
+
+─── [공통 규칙] ───
+${splitRule}
+2. 1이미지 = 1상황: 하나의 프롬프트에 하나의 순간만 담을 것
+${charRule}
+4. 대사가 있으면 글자로 쓰지 말고 표정과 행동으로 표현할 것
+5. 모든 프롬프트 끝에 "no watermarks" 추가할 것
+6. 연속된 장면일 경우 의상과 배경 조명(시간대)을 일관성 있게 유지할 것
+7. 모든 프롬프트는 영어로 작성할 것
+8. 대답, 인사말, 부연 설명 없이 결과물만 바로 출력할 것
+${povRule}${ethRule}
+
+─── [프롬프트 작성 가이드] ───
+각 프롬프트에 아래 항목들을 반드시 포함하세요:
+${povGuide}
+- 조명: 구체적으로 (예: golden hour sunlight, cold fluorescent)
+- 배경: 구체적 소품 2-3개 (예: 커피 자국 묻은 책상)
+${actionGuide}
+- 분위기: 색감 + 감정
+
+─── [출력 형식] ───
+아래 형식으로 출력하세요:
+
+## Image 1
+
+**IMG**: [이미지 생성용 영문 프롬프트]
+**VID**: [이미지는 이미 있으므로 장면 묘사 반복 금지. 동작 + 카메라 움직임만 1-2문장으로 짧게]
+**KR**: [이 장면이 대본에서 어떤 부분인지 한글 설명]
+
+## Image 2
+
+**IMG**: ...
+**VID**: ...
+**KR**: ...
+
+(... 대본 끝까지 반복. 각 이미지 사이에 빈 줄 1개씩 넣어서 구분할 것.)
+
+대본이 길 경우 20개씩 끊어서 출력하세요. 20개를 출력할 때마다 바로 .txt 파일 2개를 제공하고, "계속 하시려면 [계속]이라고 입력하세요" 라고 안내한 뒤 멈추세요.
+
+.txt 파일 형식 (⚠️ 반드시 준수):
+1. image-prompts.txt — IMG 프롬프트만.
+2. video-prompts.txt — VID 프롬프트만.
+
+─── [대본] ───
+${scriptText ? scriptText : "(여기에 대본이 표시됩니다)"}`;
+
+            document.getElementById("outputArea").value = finalTemplate;
+        }
+
+        // 버튼 이벤트 유지
+        document.getElementById('btnReset').onclick = () => {
+            document.getElementById("outputArea").value = "";
+            document.getElementById("scriptArea").value = "";
+            currentStyleKey = "";
+            document.querySelectorAll('.card').forEach(card => card.classList.remove('active'));
+            document.getElementById("optSentence").value = "auto";
+            document.getElementById("optPOV").value = "3rd";
+            document.getElementById("optCharacter").value = "yes";
+            document.getElementById("optEthnicity").value = "auto";
+            showToast("🔄 초기화되었습니다.");
+        };
+
+        document.getElementById('btnCopy').onclick = () => {
+            const copyText = document.getElementById("outputArea").value;
+            if(copyText === "") {
+                showToast("⚠️ 복사할 내용이 없습니다.");
+                return;
+            }
+            navigator.clipboard.writeText(copyText).then(() => {
+                showToast("✨ 복사되었습니다!");
+            });
+        };
+
+        document.getElementById('btnDownload').onclick = () => {
+            const textToSave = document.getElementById("outputArea").value;
+            if(textToSave === "") {
+                showToast("⚠️ 다운로드할 내용이 없습니다.");
+                return;
+            }
+            const blob = new Blob([textToSave], { type: "text/plain;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "prompt_data.txt"; 
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast("💾 파일이 다운로드되었습니다.");
+        };
+    </script>
+</body>
+</html>
