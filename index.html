@@ -209,7 +209,6 @@
                     <option value="10">10문장당 1컷</option>
                 </select>
             </div>
-            <!-- 새로운 단일 나레이터 통제 옵션 -->
             <div class="option-group">
                 <label>나레이터 시점</label>
                 <select id="optPOV">
@@ -296,7 +295,6 @@
             });
         });
 
-        // 이벤트 리스너 업데이트 (POV 포함)
         document.getElementById('optSentence').addEventListener('change', generatePrompt);
         document.getElementById('optPOV').addEventListener('change', generatePrompt);
         document.getElementById('optCharacter').addEventListener('change', generatePrompt);
@@ -328,7 +326,7 @@
                 splitRule = `1. 대본 분할 원칙: 시각적 연출이 바뀌는 지점을 포착하여 '장면(Scene)' 단위로 나누세요.`;
             }
 
-            // 3. [100점 로직] 나레이터 시점(POV) 제어 추가
+            // 3. 나레이터 시점(POV) 제어
             let povRule = '';
             let povGuide = '- 구도: wide shot(전신+배경) 또는 medium-wide(전신 위주). 얼굴 클로즈업 금지.';
 
@@ -355,7 +353,7 @@
                 ethRule = `\n─── [인물 민족] ───\n${ethnicityData[ethOption]}\n`;
             }
 
-            // 6. 최종 조합
+            // 6. 최종 조합 (TXT 생성 룰 초강화)
             const finalTemplate = `당신은 이미지 생성용 프롬프트 전문가입니다.
 아래 대본을 읽고, 프롬프트를 시간순으로 작성하세요.
 
@@ -400,13 +398,21 @@ ${actionGuide}
 **VID**: ...
 **KR**: ...
 
-(... 대본 끝까지 반복. 각 이미지 사이에 빈 줄 1개씩 넣어서 구분할 것.)
+(... 대본 끝까지 반복)
 
 대본이 길 경우 20개씩 끊어서 출력하세요. 20개를 출력할 때마다 바로 .txt 파일 2개를 제공하고, "계속 하시려면 [계속]이라고 입력하세요" 라고 안내한 뒤 멈추세요.
 
-.txt 파일 형식 (⚠️ 반드시 준수):
-1. image-prompts.txt — IMG 프롬프트만.
-2. video-prompts.txt — VID 프롬프트만.
+.txt 파일 생성 규칙 (⚠️ 치명적 규칙: 절대 엄수):
+1. image-prompts.txt 에는 IMG 프롬프트만 모아서 작성하세요.
+2. video-prompts.txt 에는 VID 프롬프트만 모아서 작성하세요.
+3. [가장 중요] 반드시 1개의 프롬프트가 끝나면 **엔터를 두 번 쳐서(빈 줄 1개 생성)** 다음 프롬프트와 물리적으로 분리하세요. 절대 다닥다닥 붙여 쓰지 마세요.
+
+[txt 파일 내부 형태 예시]
+프롬프트 내용 1... no watermarks
+(이곳에 반드시 빈 줄 하나 존재)
+프롬프트 내용 2... no watermarks
+(이곳에 반드시 빈 줄 하나 존재)
+프롬프트 내용 3... no watermarks
 
 ─── [대본] ───
 ${scriptText ? scriptText : "(여기에 대본이 표시됩니다)"}`;
