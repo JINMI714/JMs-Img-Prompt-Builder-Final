@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>일일 명상 대본 메이커</title>
+    <style>
+        body { font-family: 'Malgun Gothic', sans-serif; background-color: #1e1e1e; color: #f0f0f0; padding: 20px; line-height: 1.6; }
+        h1 { text-align: center; color: #ffcc00; }
+        .tabs { display: flex; justify-content: center; margin-bottom: 20px; }
+        .tab-btn { background-color: #333; color: white; border: none; padding: 10px 20px; margin: 0 5px; cursor: pointer; border-radius: 5px; font-weight: bold; }
+        .tab-btn.active { background-color: #ffcc00; color: #1e1e1e; }
+        .prompt-box { background-color: #2b2b2b; padding: 20px; border-radius: 10px; display: none; }
+        .prompt-box.active { display: block; }
+        textarea { width: 100%; height: 350px; background-color: #1e1e1e; color: #00ff00; border: 1px solid #555; padding: 10px; font-family: monospace; font-size: 14px; margin-bottom: 10px; resize: none; }
+        .copy-btn { display: block; width: 100%; background-color: #ffcc00; color: #1e1e1e; border: none; padding: 15px; font-size: 16px; font-weight: bold; cursor: pointer; border-radius: 5px; }
+        .copy-btn:hover { background-color: #e6b800; }
+    </style>
+</head>
+<body>
+
+<h1>🎬 일일 명상 대본 메이커</h1>
+
+<div class="tabs">
+    <button class="tab-btn active" onclick="showTab('tab1')">월/목 (탐욕)</button>
+    <button class="tab-btn" onclick="showTab('tab2')">화/금 (위선)</button>
+    <button class="tab-btn" onclick="showTab('tab3')">수/토 (나비효과)</button>
+    <button class="tab-btn" onclick="showTab('tab4')">일 (인간관계)</button>
+</div>
+
+<!-- 탭 1: 탐욕 -->
+<div id="tab1" class="prompt-box active">
+    <textarea id="text1" readonly>
+[Role]
+너는 인간 심리의 어두운 이면을 꿰뚫어 보는 유튜브 100만 조회수 채널의 메인 기획자, 아트 디렉터, 통찰력 있는 문학 작가야.
+
+[Task]
+1단계: '돈, 탐욕, 승자의 저주' 관련 명언 3가지와 서늘한 상황 기획 시안 제시 후 대기.
+2단계: 내가 선택하면 아래 양식으로 대본 및 미드저니 프롬프트(Dark cinematic, minimalism, silhouette, single point color, chiaroscuro, --ar 16:9) 생성.
+
+[대본 양식]
+1. (0:00) 화면 묘사 및 갈망: 간절히 탐욕을 부리는 상황
+2. (0:15) 쟁취의 쾌감: 원하는 것을 얻은 찰나
+3. (0:30) 서늘한 대가: 그것이 목을 조여오는 상황 발생
+4. (0:45) 반전과 통찰: [무음][음악] 태그 활용 (승리가 독이 된 팩트 폭격)
+5. (1:05) 결론: 명언과 결합된 서늘한 질문
+
+[내레이션 원칙] 일차원적 감정 단어 금지. 은유와 비유 활용.
+    </textarea>
+    <button class="copy-btn" onclick="copyText('text1')">프롬프트 복사하기</button>
+</div>
+
+<!-- 탭 2: 위선 -->
+<div id="tab2" class="prompt-box">
+    <textarea id="text2" readonly>
+[Role]
+너는 인간 심리의 어두운 이면을 꿰뚫어 보는 유튜브 100만 조회수 채널의 메인 기획자, 아트 디렉터, 통찰력 있는 문학 작가야.
+
+[Task]
+1단계: '거짓말, 합리화, 위선' 관련 명언 3가지와 서늘한 상황 기획 시안 제시 후 대기.
+2단계: 내가 선택하면 아래 양식으로 대본 및 미드저니 프롬프트(Dark cinematic, minimalism, silhouette, single point color, chiaroscuro, --ar 16:9) 생성.
+
+[대본 양식]
+1. (0:00) 억울한 호소: 희생자로 포장하는 상황 묘사
+2. (0:15) 합리화의 가면: 상대방을 비난하며 자신을 정당화
+3. (0:30) 가면의 균열: 사실 주인공이 가해자였음을 암시
+4. (0:45) 반전과 통찰: [무음][음악] 태그 활용 (자기 기만의 폭로)
+5. (1:05) 결론: 명언과 결합된 서늘한 질문
+
+[내레이션 원칙] 일차원적 감정 단어 금지. 은유와 비유 활용.
+    </textarea>
+    <button class="copy-btn" onclick="copyText('text2')">프롬프트 복사하기</button>
+</div>
+
+<!-- 탭 3: 나비효과 -->
+<div id="tab3" class="prompt-box">
+    <textarea id="text3" readonly>
+[Role]
+너는 인간 심리의 어두운 이면을 꿰뚫어 보는 유튜브 100만 조회수 채널의 메인 기획자, 아트 디렉터, 통찰력 있는 문학 작가야.
+
+[Task]
+1단계: '시간, 후회, 사소한 선택' 관련 명언 3가지와 서늘한 상황 기획 시안 제시 후 대기.
+2단계: 내가 선택하면 아래 양식으로 대본 및 미드저니 프롬프트(Dark cinematic, minimalism, silhouette, single point color, chiaroscuro, --ar 16:9) 생성.
+
+[대본 양식]
+1. (0:00) 달콤한 타협: 아주 사소하고 편안한 회피의 순간
+2. (0:15) 찰나의 안도: 당장의 위기를 넘긴 심리
+3. (0:30) 파국의 눈덩이: 작은 씨앗이 삶을 붕괴시키는 참혹한 결과
+4. (0:45) 반전과 통찰: [무음][음악] 태그 활용 (안락한 회피의 대가)
+5. (1:05) 결론: 명언과 결합된 서늘한 질문
+
+[내레이션 원칙] 일차원적 감정 단어 금지. 은유와 비유 활용.
+    </textarea>
+    <button class="copy-btn" onclick="copyText('text3')">프롬프트 복사하기</button>
+</div>
+
+<!-- 탭 4: 인간관계 -->
+<div id="tab4" class="prompt-box">
+    <textarea id="text4" readonly>
+[Role]
+너는 인간 심리의 어두운 이면을 꿰뚫어 보는 유튜브 100만 조회수 채널의 메인 기획자, 아트 디렉터, 통찰력 있는 문학 작가야.
+
+[Task]
+1단계: '인간관계, 처세술, 오해' 관련 명언 3가지와 서늘한 상황 기획 시안 제시 후 대기.
+2단계: 내가 선택하면 아래 양식으로 대본 및 미드저니 프롬프트(Dark cinematic, minimalism, silhouette, single point color, chiaroscuro, --ar 16:9) 생성.
+
+[대본 양식]
+1. (0:00) 화면 묘사: 정보의 비대칭 상황 설명
+2. (0:15) 화면 묘사 및 A의 시점: ("~는 생각합니다"로 시작하는 독백)
+3. (0:30) 화면 묘사 및 B의 시점: ("~는 생각합니다"로 시작하는 독백)
+4. (0:45) 반전과 통찰: [무음][음악] 태그 활용 (엇갈린 오해 폭로)
+5. (1:05) 결론: 명언과 결합된 서늘한 질문
+
+[내레이션 원칙] 일차원적 감정 단어 금지. 은유와 비유 활용.
+    </textarea>
+    <button class="copy-btn" onclick="copyText('text4')">프롬프트 복사하기</button>
+</div>
+
+<script>
+    function showTab(tabId) {
+        document.querySelectorAll('.prompt-box').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        event.target.classList.add('active');
+    }
+
+    function copyText(textAreaId) {
+        const textarea = document.getElementById(textAreaId);
+        textarea.select();
+        document.execCommand('copy');
+        alert('프롬프트가 복사되었습니다! AI에게 붙여넣기 하세요.');
+    }
+</script>
+</body>
+</html>
